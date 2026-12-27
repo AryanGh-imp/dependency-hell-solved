@@ -1,84 +1,81 @@
 <p align="center">
   <img src="./assets/banner.svg" alt="Dependency Hell, Solved — Interactive SAT Solver Explainer" width="100%" />
 </p>
-
+ 
 <p align="center">
-  <a href="https://aryangh-imp.github.io/dependency-hell-solved/">
-    <img src="https://img.shields.io/badge/Live_Demo-GitHub_Pages-3B82F6?style=for-the-badge" alt="Live Demo" />
-  </a>
-  <img src="https://img.shields.io/badge/Stack-Vanilla_HTML%2FCSS%2FJS-121A26?style=for-the-badge&labelColor=1E2836" alt="Vanilla HTML CSS JS" />
-  <img src="https://img.shields.io/badge/Topic-SAT_&_CDCL-10B981?style=for-the-badge&labelColor=1E2836" alt="SAT and CDCL" />
-  <a href="./LICENSE">
-    <img src="https://img.shields.io/badge/License-MIT-FBBF24?style=for-the-badge&labelColor=1E2836" alt="MIT License" />
-  </a>
+  <b>A zero-prerequisite, interactive tour of how package managers resolve version conflicts.</b>
 </p>
-
+ 
+<p align="center">
+  <a href="https://aryangh-imp.github.io/dependency-hell-solved/"><img src="https://img.shields.io/badge/Live_Demo-Open-3B82F6?style=flat-square" alt="Live demo" /></a>
+  <img src="https://img.shields.io/badge/Stack-HTML%20%7C%20CSS%20%7C%20JS-64748B?style=flat-square" alt="HTML, CSS and JavaScript" />
+  <img src="https://img.shields.io/badge/Topic-SAT%20%26%20CDCL-10B981?style=flat-square" alt="SAT and CDCL" />
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-FBBF24?style=flat-square" alt="MIT License" /></a>
+</p>
+ 
+<p align="center">
+  <a href="https://aryangh-imp.github.io/dependency-hell-solved/"><b>Launch the explainer</b></a> ·
+  <a href="#curriculum">Curriculum</a> ·
+  <a href="#run-locally">Run locally</a> ·
+  <a href="#references">References</a>
+</p>
+ 
+<p align="center">
+  <img src="./assets/demo.gif" alt="A failing install of fastapi and pydantic-settings, traced to incompatible pydantic ranges and proven unsatisfiable by unit propagation" width="800" />
+</p>
+ 
 ## Overview
-
-Every `pip install`, `uv pip install`, or `conda install` hides a classical **NP-complete** logic puzzle under the hood. Yet modern package managers resolve hundreds of packages—or prove a conflict is impossible—in milliseconds.
-
-**Dependency Hell, Solved** is a zero-prerequisite, interactive visual explainer that walks step-by-step from a real failing Python installation (`fastapi==0.95.0` vs. `pydantic-settings==2.1.0`) to Boolean Satisfiability (**SAT**), **CNF** encodings, **3-SAT** reductions, and modern **CDCL / PubGrub** conflict learning.
-
-👉 **[Launch the Interactive Explainer](https://aryangh-imp.github.io/dependency-hell-solved/)**
-
----
-
-## Interactive Labs & Curriculum (14 Slides)
-
-Designed both as a self-paced web essay and a keyboard-driven presentation deck (`←` / `→` arrows or touch swipe):
-
-| Section | Topic | Interactive Experience |
-| :--- | :--- | :--- |
-| **01–03** | **The Real Conflict & PyPI Index** | Simulate `uv pip install` conflicts, explore overlapping `pydantic` version ranges, inspect raw `requires_dist` JSON, and delete constraints to trigger runtime crashes. |
-| **04–05** | **Combinatorial Explosion & CNF** | Drag project size ($10^N$ candidate worlds), solve a 3-clause Boolean switchboard, and assemble the full CNF formula $\Phi$ step-by-step with a live 16-assignment solver. |
-| **06** | **Sequential / Ladder Encoding** | Compare $O(n^2)$ pairwise conflicts vs. $O(n)$ sequential flags, and try to "cheat" a 4-version ladder circuit to watch brake clauses fire live. |
-| **07–08** | **P, NP, NP-Complete & 3-SAT** | Step through Cook's theorem and interactively disguise a 3-SAT formula as fake software packages (`pkg_x`, `Clause_*`, `My_App`) via Mancinelli et al.'s reduction. |
-| **09–11** | **DPLL, CDCL & Resolution** | Replay DPLL vs. CDCL search-tree animations, step through zero-guess Unit Propagation on `FastAPI`, and derive learned conflict clauses `(¬A ∨ ¬D)` in the Resolution Sandbox. |
-| **12–14** | **Memory Lifecycle & Beyond** | Toggle process exit to see how RAM (`Incompatibility Set`) differs from disk (`uv.lock`) and stateless PyPI registries, plus real-world SAT applications (CPU verification, Z3, AWS Zelkova). |
-
----
-
-## Engineering Highlights
-
-- **Zero Frameworks & Zero Build Step:** Pure vanilla HTML5, CSS3, and ES6+ JavaScript in a single self-contained `index.html` (with KaTeX for crisp mathematical typesetting).
-- **Accessible & Responsive:** Keyboard navigation (`ArrowLeft` / `ArrowRight` / `PageUp` / `PageDown`), touch swipe support on mobile, and `inert` management on off-screen slides.
-- **Mathematically Faithful Models:** Real PyPI metadata constraints, exact $3n - 4$ sequential counter circuits, and verified exhaustive/resolution solvers running live in the browser.
-
----
-
-## Run Locally
-
-No dependencies or package installation required:
-
+ 
+Every `pip install` or `conda install` hides an **NP-complete** logic puzzle. Yet modern package managers can often resolve hundreds of packages, or prove that no valid set of versions exists, in milliseconds.
+ 
+This explainer starts with a real failing installation (`fastapi==0.95.0` vs. `pydantic-settings==2.1.0`) and builds up one step at a time:
+ 
+> **Version conflict → SAT → CNF → 3-SAT → CDCL / PubGrub**
+ 
+## Curriculum
+ 
+14 slides, readable as a web essay or presented as a deck. Navigate with `←` `→`, `PageUp` `PageDown`, or swipe.
+ 
+| Slides | Topic | What you do |
+| :---: | :--- | :--- |
+| 01–03 | The real conflict & PyPI | Break an install and inspect its constraints |
+| 04–05 | Combinatorial explosion & CNF | Build the formula $\Phi$ and solve it live |
+| 06 | Ladder encoding | Try to cheat a 4-version circuit |
+| 07–08 | P, NP & 3-SAT | Disguise a formula as software packages |
+| 09–11 | DPLL, CDCL & resolution | Replay search trees and derive learned clauses |
+| 12–14 | Memory lifecycle & beyond | Compare RAM with `uv.lock`, explore real uses |
+ 
+## Highlights
+ 
+- **No framework, no build step.** Vanilla HTML, CSS and JavaScript in a single `index.html`, with KaTeX for math.
+- **Accessible and responsive.** Keyboard and touch navigation, with off-screen slides marked `inert`.
+- **Faithful models.** Real PyPI constraints, an exact $3n - 4$ clause sequential counter, and solvers running live in the browser.
+ 
+## Run locally
+ 
+No package installation required.
+ 
 ```bash
 git clone https://github.com/AryanGh-imp/dependency-hell-solved.git
 cd dependency-hell-solved
-```
-
-Open `index.html` directly in your browser, or serve locally:
-
-```bash
 python3 -m http.server 8000
 ```
-
----
-
+ 
+Then visit <http://localhost:8000>, or simply open `index.html` in your browser.
+ 
 ## References
-
-- Davis, Putnam, Logemann & Loveland (1962) — *A Machine Program for Theorem-Proving* ([DOI](https://dl.acm.org/doi/10.1145/368273.368557))
-- Cook (1971) — *The Complexity of Theorem-Proving Procedures* ([DOI](https://dl.acm.org/doi/10.1145/800157.805047))
-- Marques-Silva & Sakallah (1996) — *GRASP: A New Search Algorithm for Satisfiability* ([DOI](https://doi.org/10.1109/ICCAD.1996.569607))
-- Mancinelli, Boender & Di Cosmo (2006) — *Managing the Complexity of Large Free and Open Source Package-Based Software Distributions* ([DOI](https://doi.org/10.1109/ASE.2006.49))
-- Weizenbaum (2018) — *PubGrub: Next-Generation Version Solving* ([Spec](https://github.com/dart-lang/pub/blob/master/doc/solver.md))
-
----
-
-## License
-
-This project is licensed under the [MIT License](./LICENSE) — Copyright (c) 2026 **Aryan Ghasemi**.
-
+ 
+- Davis, Logemann & Loveland (1962). [A Machine Program for Theorem-Proving](https://dl.acm.org/doi/10.1145/368273.368557)
+- Cook (1971). [The Complexity of Theorem-Proving Procedures](https://dl.acm.org/doi/10.1145/800157.805047)
+- Marques-Silva & Sakallah (1996). [GRASP: A New Search Algorithm for Satisfiability](https://doi.org/10.1109/ICCAD.1996.569607)
+- Mancinelli et al. (2006). [Managing the Complexity of Large Free and Open Source Package-Based Software Distributions](https://doi.org/10.1109/ASE.2006.49)
+- Weizenbaum (2018). [PubGrub: Next-Generation Version Solving](https://github.com/dart-lang/pub/blob/master/doc/solver.md)
+ 
 ## Author
-
-**Aryan Ghasemi**
-- GitHub: [@AryanGh-imp](https://github.com/AryanGh-imp)
-- LinkedIn: [Aryan Ghasemi](https://www.linkedin.com/in/aryan-ghasemi-7ab454351)
+ 
+**Aryan Ghasemi** · [GitHub](https://github.com/AryanGh-imp) · [LinkedIn](https://www.linkedin.com/in/aryan-ghasemi-7ab454351)
+ 
+## License
+ 
+[MIT](./LICENSE) © 2026 Aryan Ghasemi
+ 
